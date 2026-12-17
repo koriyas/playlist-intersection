@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -41,6 +42,15 @@ def _authenticate_with_device_flow(cache_path: Path) -> Client:
         verification_url = getattr(code, "verification_url", "https://passport.yandex.ru/auth")
         user_code = getattr(code, "user_code", "<unknown>")
         expires_in = _safe_int(getattr(code, "expires_in", None))
+        if os.name == "nt" and sys.stdout is None:
+            import ctypes
+            import webbrowser
+            webbrowser.open(verification_url)
+            ctypes.windll.user32.MessageBoxW(
+                None, f"Введи код {user_code} на странице Яндекса:\n{verification_url}\n\nЗатем нажми OK.",
+                "Пересечение · Вход в Яндекс", 0x40040,
+            )
+            return
         expires_text = ""
         if expires_in:
             expires_text = f" The code is valid for about {max(1, expires_in // 60)} minute(s)."

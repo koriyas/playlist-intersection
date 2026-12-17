@@ -29,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.path == "/app-id":
+            return self.reply(b"playlist-intersection-desktop-v1", "text/plain")
         state = getattr(self.server, "creation_progress", None)
         if state and self.path == "/progress/" + state[0]:
             return self.reply(json.dumps(state[1]).encode(), "application/json")

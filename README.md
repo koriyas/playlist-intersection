@@ -14,6 +14,8 @@ python -m venv .venv
 
 Вставь две ссылки и нажми **Найти общие треки**. При первом входе ссылка и код появятся в терминале. Проверь совпадения, затем нажми **Создать плейлист**. Страница покажет ход добавления треков и ссылку на результат.
 
+Для запуска без терминала в Windows после установки зависимостей один раз выполни ` .\.venv\Scripts\python.exe create_shortcut.py `. На рабочем столе появится ярлык **Пересечение**. Он открывает приложение в браузере, а при первом входе показывает код в отдельном окне.
+
 CLI application that compares two Yandex Music playlists, finds common tracks, and creates a new playlist in the authenticated user's account.
 
 ## What this MVP does

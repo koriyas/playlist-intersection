@@ -67,7 +67,7 @@ async function submit(event){
   if(comparing) reset(); else Object.assign(data,{key,title:el('compare').elements.title.value.trim() || el('compare').elements.title.placeholder,visibility:el('compare').elements.visibility.value});
   const controls=document.querySelectorAll('input,select,button');
   controls.forEach(c=>c.disabled=true);
-  el('status').textContent=comparing?'Загружаем плейлисты. При первом входе ссылка и код появятся в терминале.':'Создаём плейлист…';
+  el('status').textContent=comparing?'Загружаем плейлисты. Если Яндекс запросит вход, подтверди его кодом.':'Создаём плейлист…';
   let active=!comparing, timer;
   async function poll(){
     try{
