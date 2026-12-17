@@ -10,8 +10,13 @@ import webbrowser
 
 def main():
     root = Path(__file__).resolve().parent
-    os.chdir(root)
-    sys.path.insert(0, str(root / ".codex_deps"))
+    if getattr(sys, "frozen", False):
+        data_dir = Path(os.environ["LOCALAPPDATA"]) / "PlaylistIntersection"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        os.chdir(data_dir)
+    else:
+        os.chdir(root)
+        sys.path.insert(0, str(root / ".codex_deps"))
     if sys.stderr is None:
         sys.stderr = open(os.devnull, "w")
     from web_ui import Handler, ThreadingHTTPServer, load_dotenv
@@ -20,7 +25,8 @@ def main():
     class DesktopServer(ThreadingHTTPServer):
         allow_reuse_address = False
 
-    for port in range(18765, 18775):
+    first_port = 18775 if getattr(sys, "frozen", False) else 18765
+    for port in range(first_port, first_port + 10):
         url = f"http://127.0.0.1:{port}/"
         try:
             server = DesktopServer(("127.0.0.1", port), Handler)

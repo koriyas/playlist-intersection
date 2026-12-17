@@ -6,3 +6,5 @@ __pycache__/
 .reports/
 .codex_deps/
 .idea/
+build/
+dist/
